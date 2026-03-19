@@ -1,0 +1,162 @@
+=========================================================
+  VIDEO SCRIPT — B+ Tree Indexing Engine Demo (3–5 min)
+  SafeDocs: Secure PDF Management System
+=========================================================
+
+TOTAL ESTIMATED TIME: ~4 minutes
+
+
+[0:00 – 0:20] INTRODUCTION
+─────────────────────────────────────────────────────────
+(Show: Title cell of video_demo.ipynb)
+
+"Hi, in this video I'll demonstrate the B+ Tree indexing engine
+I built from scratch in Python for Assignment 2. The project
+uses data from SafeDocs — the Secure PDF Management System
+we designed in Assignment 1. I'll cover three things: code and
+functionality, tree visualisation, and performance analysis.
+Let me start by running the setup cell to import all our modules."
+
+(Action: Run Cell 1 — Setup/Imports)
+
+
+[0:20 – 1:10] SECTION 1: CODE & FUNCTIONALITY
+─────────────────────────────────────────────────────────
+(Show: Section 1a header → Run insertion cell)
+
+"First, let's build a B+ Tree of order 4. I'm inserting 15
+SafeDocs documents — the keys are DocumentIDs, and the values
+are document titles like 'CS432 Database Syllabus' and
+'ML Research Paper'. The tree auto-splits nodes when they
+overflow beyond order minus one keys."
+
+(Action: Run Cell — 1a Insertion)
+
+"You can see all 15 documents are now in the tree."
+
+(Show: Section 1b → Run search/range cell)
+
+"Next — exact search. Searching for DocumentID 12 returns
+'Data Structures Assignment'. Searching for 99 returns None,
+since it doesn't exist. The range query from 10 to 25 uses
+the leaf linked list to efficiently scan all matching documents
+— here we get 7 results, from 'Linear Algebra Textbook'
+through 'Software Engineering Plan'."
+
+(Action: Run Cell — 1b Search & Range Query)
+
+(Show: Section 1c → Run update/delete cell)
+
+"We can also update and delete. After updating DocumentID 12,
+the title changes. After deleting DocumentID 5, the tree
+shrinks to 14 keys. All operations are O(log n)."
+
+(Action: Run Cell — 1c Update & Deletion)
+
+(Show: Section 1d → Run Table/DB Manager cell)
+
+"At a higher level, I have a Table and DatabaseManager
+abstraction. Here I create a Members table matching the
+SafeDocs schema and insert 7 members. The select and
+range_select operations work through the underlying B+ Tree
+index."
+
+(Action: Run Cell — 1d Table & DB Manager)
+
+
+[1:10 – 2:10] SECTION 2: VISUALISATION
+─────────────────────────────────────────────────────────
+(Show: Section 2a header → Run visualization cell)
+
+"Now let's visualise the tree using Graphviz. I build a fresh
+tree with 12 documents. The blue nodes are internal nodes —
+they hold separator keys that guide the search. The green nodes
+at the bottom are leaf nodes — they store the actual data.
+Notice the red dashed arrows connecting the leaves — that's the
+linked list that makes range queries so efficient."
+
+(Action: Run Cell — 2a Before Deletion)
+(Pause for ~5 seconds to let the viewer see the diagram)
+
+"Now I'll delete DocumentIDs 3 and 5 to show how the tree
+handles underflow. When a leaf drops below the minimum number
+of keys, the tree merges or redistributes keys between sibling
+nodes to maintain balance."
+
+(Action: Run Cell — 2b After Deletion)
+(Pause for ~5 seconds on the updated diagram)
+
+"You can see the structure has changed — nodes have merged
+and the tree remains balanced. This is a key property of
+B+ Trees: they're always balanced, guaranteeing O(log n)
+height."
+
+(Show: Section 2c → Run Members index cell)
+
+"Here's the Members index tree — 7 records indexed by MemberID."
+
+(Action: Run Cell — 2c Members Index)
+
+
+[2:10 – 3:30] SECTION 3: PERFORMANCE ANALYSIS
+─────────────────────────────────────────────────────────
+(Show: Section 3a header → Run benchmark cell)
+
+"Now the performance analysis. I'm benchmarking B+ Tree
+against a BruteForce linear list across dataset sizes from
+100 to 10,000 keys. The benchmarks cover insertion, search,
+deletion, and range queries."
+
+(Action: Run Cell — 3a Benchmarks)
+(This takes ~30 seconds; explain while waiting)
+
+"While this runs — the BruteForce approach uses a simple
+unsorted list. Every search is a full linear scan, O(n).
+The B+ Tree navigates from root to leaf in O(log n)."
+
+(Show: Section 3b → Run graphs cell)
+
+"Let's look at the graphs."
+
+(Action: Run Cell — 3b Graphs)
+
+"The insertion graph shows both are relatively fast at small
+sizes, but the BruteForce cost grows quadratically because
+it checks for duplicates with a linear scan before each
+insert. The B+ Tree stays nearly flat — O(n log n) total.
+
+For search, the gap is dramatic. 100 lookups in a 10,000-key
+dataset: the B+ Tree barely registers, while BruteForce
+takes much longer because each lookup scans the entire list.
+
+Deletion follows the same pattern — finding the key to
+delete is the bottleneck, and BruteForce is O(n) per delete.
+
+Range queries show the biggest advantage. The B+ Tree finds
+the start in O(log n) then walks the leaf linked list.
+BruteForce must scan every single element."
+
+(Show: Section 3c → Run summary table cell)
+
+(Action: Run Cell — 3c Summary Table)
+
+"The summary table confirms it. Look at the speedup column
+— the B+ Tree is significantly faster across all operations,
+especially range queries."
+
+
+[3:30 – 3:50] CONCLUSION
+─────────────────────────────────────────────────────────
+(Show: Summary markdown cell at the bottom)
+
+"To wrap up — the B+ Tree provides O(log n) for search, insert,
+and delete, and O(log n plus k) for range queries. It uses more
+memory due to the node structure, but the performance trade-off
+is absolutely worth it for a database like SafeDocs where fast
+lookups and range scans on DocumentID and MemberID are essential.
+Thank you for watching."
+
+=========================================================
+  END OF SCRIPT
+=========================================================
+
